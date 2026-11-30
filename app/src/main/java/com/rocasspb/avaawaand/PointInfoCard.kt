@@ -11,6 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -54,9 +55,9 @@ fun PointInfoCard(pointInfo: MainViewModel.PointInfo, modifier: Modifier = Modif
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                InfoItem(label = "Elev", value = "${pointInfo.elevation}m")
-                InfoItem(label = "Slope", value = String.format(Locale.US, "%.1f°", pointInfo.slope))
-                InfoItem(label = "Aspect", value = pointInfo.aspect)
+                InfoItem(label = stringResource(R.string.info_elev), value = "${pointInfo.elevation}m")
+                InfoItem(label = stringResource(R.string.info_slope), value = String.format(Locale.US, "%.1f°", pointInfo.slope))
+                InfoItem(label = stringResource(R.string.info_aspect), value = aspectLabel(pointInfo.aspect))
             }
 
             if (pointInfo.dangerRatings != null || pointInfo.avalancheProblems != null || pointInfo.avalancheActivity != null) {
@@ -123,7 +124,7 @@ private fun DangerItem(rating: DangerRating) {
         Spacer(modifier = Modifier.width(8.dp))
         Column {
             Text(
-                text = rating.mainValue.replaceFirstChar { it.uppercase() },
+                text = dangerLabel(rating.mainValue),
                 color = Color.Black,
                 fontWeight = FontWeight.Medium,
                 fontSize = 14.sp
@@ -176,7 +177,7 @@ private fun ProblemItem(problem: AvalancheProblem) {
         Spacer(modifier = Modifier.width(4.dp))
         Column {
             Text(
-                text = problem.problemType.replace("_", " ").replaceFirstChar { it.uppercase() },
+                text = problemLabel(problem.problemType),
                 color = Color.Black,
                 fontWeight = FontWeight.Medium,
                 fontSize = 10.sp,
@@ -188,12 +189,12 @@ private fun ProblemItem(problem: AvalancheProblem) {
             
             // Elevation
             val elevLabel = formatElevationRange(problem.elevation?.lowerBound, problem.elevation?.upperBound)
-            elevLabel?.let { details.add("Elev: $it") }
+            elevLabel?.let { details.add(stringResource(R.string.detail_elevation, it)) }
 
-            // Stability, Frequency, Size
-            problem.snowpackStability?.let { details.add("Stability: $it") }
-            problem.frequency?.let { details.add("Freq: $it") }
-            problem.avalancheSize?.let { details.add("Size: $it") }
+            // Stability, Frequency, Size (codes are translated for display, never shown raw)
+            problem.snowpackStability?.let { details.add(stringResource(R.string.detail_stability, stabilityLabel(it))) }
+            problem.frequency?.let { details.add(stringResource(R.string.detail_frequency, frequencyLabel(it))) }
+            problem.avalancheSize?.let { details.add(stringResource(R.string.detail_size, it)) }
 
             if (details.isNotEmpty()) {
                 Text(
@@ -216,10 +217,13 @@ private fun formatHtmlText(text: String): String {
         .trim()
 }
 
+@Composable
 private fun formatElevationRange(lower: String?, upper: String?): String? {
+    val treeline = stringResource(R.string.elevation_treeline)
     fun formatValue(v: String?): String? {
         if (v == null) return null
-        return if (v.lowercase() == "treeline") "Treeline" else "${v}m"
+        // "treeline" is a data keyword (compared in logic); only its display name is localized
+        return if (v.lowercase() == "treeline") treeline else "${v}m"
     }
     val l = formatValue(lower)
     val u = formatValue(upper)

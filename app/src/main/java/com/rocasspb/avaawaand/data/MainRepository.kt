@@ -6,11 +6,12 @@ import java.time.ZonedDateTime
 
 interface MainRepository {
     suspend fun getRegions(): RegionResponse
-    suspend fun getAvalancheData(): AvalancheResponse
+    /** Bulletins with text in [language] ("en" or "de"); the codes in the data are language-neutral. */
+    suspend fun getAvalancheData(language: String): AvalancheResponse
     fun getPersistedRegions(): RegionResponse?
-    fun getPersistedAvalancheData(): AvalancheResponse?
+    fun getPersistedAvalancheData(language: String): AvalancheResponse?
     fun persistRegions(regions: RegionResponse)
-    fun persistAvalancheData(avalanche: AvalancheResponse)
+    fun persistAvalancheData(language: String, avalanche: AvalancheResponse)
     fun isFresh(avalancheData: AvalancheData): Boolean
     fun isDisclaimerAccepted(): Boolean
     fun setDisclaimerAccepted(accepted: Boolean)
@@ -21,17 +22,17 @@ class MainRepositoryImpl(
     private val persistenceManager: PersistenceManager
 ) : MainRepository {
     override suspend fun getRegions(): RegionResponse = apiService.getRegions()
-    override suspend fun getAvalancheData(): AvalancheResponse = apiService.getAvalancheData()
+    override suspend fun getAvalancheData(language: String): AvalancheResponse = apiService.getAvalancheData(language)
 
     override fun getPersistedRegions(): RegionResponse? = persistenceManager.getRegions()
-    override fun getPersistedAvalancheData(): AvalancheResponse? = persistenceManager.getAvalancheData()
+    override fun getPersistedAvalancheData(language: String): AvalancheResponse? = persistenceManager.getAvalancheData(language)
 
     override fun persistRegions(regions: RegionResponse) {
         persistenceManager.saveRegions(regions)
     }
 
-    override fun persistAvalancheData(avalanche: AvalancheResponse) {
-        persistenceManager.saveAvalancheData(avalanche)
+    override fun persistAvalancheData(language: String, avalanche: AvalancheResponse) {
+        persistenceManager.saveAvalancheData(language, avalanche)
     }
 
     override fun isFresh(avalancheData: AvalancheData): Boolean {

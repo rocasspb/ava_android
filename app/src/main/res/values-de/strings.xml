@@ -1,0 +1,82 @@
+<resources>
+    <!-- Modes -->
+    <string name="mode_bulletin">Lagebericht</string>
+    <string name="mode_risk">Risiko</string>
+    <string name="mode_custom">Eigene</string>
+    <string name="mode_off">Aus</string>
+
+    <!-- Buttons / content descriptions -->
+    <string name="select_mode">Modus wählen</string>
+    <string name="close">Schließen</string>
+    <string name="my_location">Mein Standort</string>
+    <string name="switch_map_style">Kartenstil wechseln</string>
+    <string name="import_gpx">GPX importieren</string>
+    <string name="delete_route">Route löschen</string>
+
+    <!-- Disclaimer -->
+    <string name="disclaimer_title">Haftungsausschluss</string>
+    <string name="disclaimer_body">Dieses Tool dient nur zur Information. Es ersetzt weder offizielle Lawinenlageberichte noch professionelle Gefahrenbeurteilungen. Du bist allein für deine Sicherheit verantwortlich; Touren im freien Gelände sind mit erheblichen Risiken verbunden.</string>
+    <string name="disclaimer_confirm">Verstanden</string>
+
+    <!-- Custom mode -->
+    <string name="aspects">Expositionen</string>
+    <string name="min_steepness_degrees">Min. Hangneigung (Grad)</string>
+    <string name="elevation_range_m">Höhenbereich (m)</string>
+
+    <!-- Point info -->
+    <string name="info_elev">Höhe</string>
+    <string name="info_slope">Neigung</string>
+    <string name="info_aspect">Exposition</string>
+    <string name="detail_elevation">Höhe: %1$s</string>
+    <string name="detail_stability">Stabilität: %1$s</string>
+    <string name="detail_frequency">Häufigkeit: %1$s</string>
+    <string name="detail_size">Größe: %1$s</string>
+    <string name="elevation_treeline">Waldgrenze</string>
+
+    <!-- GPX -->
+    <string name="gpx_distance">Distanz</string>
+    <string name="gpx_gain">Anstieg</string>
+    <string name="gpx_loss">Abstieg</string>
+
+    <!-- Aspects -->
+    <string name="aspect_n">N</string>
+    <string name="aspect_ne">NO</string>
+    <string name="aspect_e">O</string>
+    <string name="aspect_se">SO</string>
+    <string name="aspect_s">S</string>
+    <string name="aspect_sw">SW</string>
+    <string name="aspect_w">W</string>
+    <string name="aspect_nw">NW</string>
+
+    <!-- Danger levels -->
+    <string name="danger_low">Gering</string>
+    <string name="danger_moderate">Mäßig</string>
+    <string name="danger_considerable">Erheblich</string>
+    <string name="danger_high">Groß</string>
+    <string name="danger_very_high">Sehr groß</string>
+
+    <!-- Avalanche problems -->
+    <string name="problem_new_snow">Neuschnee</string>
+    <string name="problem_wind_slab">Triebschnee</string>
+    <string name="problem_persistent_weak_layers">Altschnee</string>
+    <string name="problem_gliding_snow">Gleitschnee</string>
+    <string name="problem_wet_snow">Nassschnee</string>
+    <string name="problem_cornices">Wechten</string>
+    <string name="problem_no_distinct_avalanche_problem">Kein ausgeprägtes Lawinenproblem</string>
+
+    <!-- Snowpack stability and frequency -->
+    <string name="stability_very_poor">Sehr schlecht</string>
+    <string name="stability_poor">Schlecht</string>
+    <string name="stability_fair">Mäßig</string>
+    <string name="stability_good">Gut</string>
+    <string name="frequency_none">Keine</string>
+    <string name="frequency_few">Wenige</string>
+    <string name="frequency_some">Einige</string>
+    <string name="frequency_many">Viele</string>
+
+    <!-- Used by the legacy XML layout activity_main.xml -->
+    <string name="close_panel">Panel schließen</string>
+    <string name="icon_bulletin">Lagebericht-Symbol</string>
+    <string name="icon_risk">Risiko-Symbol</string>
+    <string name="icon_custom">Symbol für Eigene</string>
+</resources>

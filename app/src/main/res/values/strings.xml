@@ -1,24 +1,84 @@
 <resources>
-    <string name="app_name">AvaAwa</string>
+    <string name="app_name" translatable="false">AvaAwa</string>
+
+    <!-- Modes -->
     <string name="mode_bulletin">Bulletin</string>
     <string name="mode_risk">Risk</string>
     <string name="mode_custom">Custom</string>
     <string name="mode_off">Off</string>
+
+    <!-- Buttons / content descriptions -->
     <string name="select_mode">Select Mode</string>
+    <string name="close">Close</string>
+    <string name="my_location">My Location</string>
+    <string name="switch_map_style">Switch Map Style</string>
+    <string name="import_gpx">Import GPX</string>
+    <string name="delete_route">Delete Route</string>
+
+    <!-- Disclaimer -->
+    <string name="disclaimer_title">Disclaimer</string>
+    <string name="disclaimer_body">This tool is for informational purposes only. It does not replace official avalanche bulletins or professional danger assessments. You are solely responsible for your safety; entering the backcountry involves significant risk.</string>
+    <string name="disclaimer_confirm">I Understand</string>
+
+    <!-- Custom mode -->
+    <string name="aspects">Aspects</string>
+    <string name="min_steepness_degrees">Min Steepness (degrees)</string>
+    <string name="elevation_range_m">Elevation Range (m)</string>
+
+    <!-- Point info -->
+    <string name="info_elev">Elev</string>
+    <string name="info_slope">Slope</string>
+    <string name="info_aspect">Aspect</string>
+    <string name="detail_elevation">Elev: %1$s</string>
+    <string name="detail_stability">Stability: %1$s</string>
+    <string name="detail_frequency">Freq: %1$s</string>
+    <string name="detail_size">Size: %1$s</string>
+    <string name="elevation_treeline">Treeline</string>
+
+    <!-- GPX -->
+    <string name="gpx_distance">Dist</string>
+    <string name="gpx_gain">Gain</string>
+    <string name="gpx_loss">Loss</string>
+
+    <!-- Aspects (display labels; the codes N, NE, ... stay the logic keys) -->
+    <string name="aspect_n">N</string>
+    <string name="aspect_ne">NE</string>
+    <string name="aspect_e">E</string>
+    <string name="aspect_se">SE</string>
+    <string name="aspect_s">S</string>
+    <string name="aspect_sw">SW</string>
+    <string name="aspect_w">W</string>
+    <string name="aspect_nw">NW</string>
+
+    <!-- Danger levels (keyed by the bulletin codes low ... very_high) -->
+    <string name="danger_low">Low</string>
+    <string name="danger_moderate">Moderate</string>
+    <string name="danger_considerable">Considerable</string>
+    <string name="danger_high">High</string>
+    <string name="danger_very_high">Very High</string>
+
+    <!-- Avalanche problems (keyed by the bulletin problem types) -->
+    <string name="problem_new_snow">New Snow</string>
+    <string name="problem_wind_slab">Wind Slab</string>
+    <string name="problem_persistent_weak_layers">Persistent Weak Layers</string>
+    <string name="problem_gliding_snow">Gliding Snow</string>
+    <string name="problem_wet_snow">Wet Snow</string>
+    <string name="problem_cornices">Cornices</string>
+    <string name="problem_no_distinct_avalanche_problem">No Distinct Avalanche Problem</string>
+
+    <!-- Snowpack stability and frequency -->
+    <string name="stability_very_poor">Very poor</string>
+    <string name="stability_poor">Poor</string>
+    <string name="stability_fair">Fair</string>
+    <string name="stability_good">Good</string>
+    <string name="frequency_none">None</string>
+    <string name="frequency_few">Few</string>
+    <string name="frequency_some">Some</string>
+    <string name="frequency_many">Many</string>
+
+    <!-- Used by the legacy XML layout activity_main.xml -->
     <string name="close_panel">Close Panel</string>
     <string name="icon_bulletin">Bulletin Icon</string>
     <string name="icon_risk">Risk Icon</string>
     <string name="icon_custom">Custom Icon</string>
-    <string name="aspect_nw">NW</string>
-    <string name="aspect_w">W</string>
-    <string name="aspect_sw">SW</string>
-    <string name="aspect_s">S</string>
-    <string name="aspect_se">SE</string>
-    <string name="aspect_e">E</string>
-    <string name="aspect_ne">NE</string>
-    <string name="aspect_n">N</string>
-    <string name="aspects">Aspects</string>
-    <string name="min_steepness_degrees">Min Steepness (degrees)</string>
-    <string name="elevation_range_m">Elevation Range (m)</string>
-    <string name="switch_map_style">Switch Map Style</string>
 </resources>

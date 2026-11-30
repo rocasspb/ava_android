@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import com.mapbox.common.MapboxOptions
 import com.rocasspb.avaawaand.logic.VisualizationMode
+import com.rocasspb.avaawaand.utils.AppLanguage
 import androidx.core.content.edit
 
 class MainActivity : ComponentActivity() {
@@ -34,6 +35,8 @@ class MainActivity : ComponentActivity() {
         }
 
         viewModel.restoreState(lat, lon, zoom, mode)
+        // The activity is recreated when the language changes; the ViewModel is not
+        viewModel.setLanguage(AppLanguage.current(this))
 
         // Handle intent for opening GPX file
         handleGpxIntent(intent)

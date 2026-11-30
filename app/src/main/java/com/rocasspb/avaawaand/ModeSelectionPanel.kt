@@ -52,7 +52,7 @@ fun ModeSelectionPanel(
             ) {
                 Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = "Close",
+                    contentDescription = stringResource(R.string.close),
                     tint = Color(0xFF5F6368)
                 )
             }

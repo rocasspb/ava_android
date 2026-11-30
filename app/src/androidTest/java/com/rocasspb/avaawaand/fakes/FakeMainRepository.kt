@@ -13,7 +13,7 @@ class FakeMainRepository : MainRepository {
         ))
     }
 
-    override suspend fun getAvalancheData(): AvalancheResponse {
+    override suspend fun getAvalancheData(language: String): AvalancheResponse {
         return AvalancheResponse(listOf(
             AvalancheData(
                 bulletinID = "bulletin-id",
@@ -33,13 +33,13 @@ class FakeMainRepository : MainRepository {
 
     override fun getPersistedRegions(): RegionResponse? = persistedRegions
 
-    override fun getPersistedAvalancheData(): AvalancheResponse? = persistedAvalanche
+    override fun getPersistedAvalancheData(language: String): AvalancheResponse? = persistedAvalanche
 
     override fun persistRegions(regions: RegionResponse) {
         persistedRegions = regions
     }
 
-    override fun persistAvalancheData(avalanche: AvalancheResponse) {
+    override fun persistAvalancheData(language: String, avalanche: AvalancheResponse) {
         persistedAvalanche = avalanche
     }
 
