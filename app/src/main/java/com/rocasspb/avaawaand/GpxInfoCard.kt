@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -45,7 +46,7 @@ fun GpxInfoCard(
                 IconButton(onClick = onDeleteClick) {
                     Icon(
                         imageVector = Icons.Default.Delete,
-                        contentDescription = "Delete Route",
+                        contentDescription = stringResource(R.string.delete_route),
                         tint = Color.Red
                     )
                 }
@@ -59,9 +60,9 @@ fun GpxInfoCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                GpxInfoItem(label = "Dist", value = String.format(Locale.US, "%.1f km", track.distance / 1000.0))
-                GpxInfoItem(label = "Gain", value = "${track.elevationGain.toInt()}m")
-                GpxInfoItem(label = "Loss", value = "${track.elevationLoss.toInt()}m")
+                GpxInfoItem(label = stringResource(R.string.gpx_distance), value = String.format(Locale.US, "%.1f km", track.distance / 1000.0))
+                GpxInfoItem(label = stringResource(R.string.gpx_gain), value = "${track.elevationGain.toInt()}m")
+                GpxInfoItem(label = stringResource(R.string.gpx_loss), value = "${track.elevationLoss.toInt()}m")
             }
         }
     }

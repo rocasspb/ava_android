@@ -61,6 +61,8 @@ fun WindRose(
     val inactiveColor = Color.Transparent
     val strokeColor = MaterialTheme.colorScheme.outline
     val innerCircleColor = MaterialTheme.colorScheme.surface
+    // Display labels per aspect code (the code stays the id used for selection and logic)
+    val labels = ASPECT_SECTORS.associate { it.id to aspectLabel(it.id) }
 
     Canvas(
         modifier = modifier
@@ -126,7 +128,7 @@ fun WindRose(
                     isFakeBoldText = true
                 }
                 drawText(
-                    sector.label,
+                    labels[sector.id] ?: sector.label,
                     labelX,
                     labelY + (paint.textSize / 3), // vertical centering adjust
                     paint

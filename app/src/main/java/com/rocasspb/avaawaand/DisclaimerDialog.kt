@@ -6,6 +6,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun DisclaimerDialog(
@@ -14,11 +15,11 @@ fun DisclaimerDialog(
     AlertDialog(
         onDismissRequest = { },
         title = {
-            Text(text = "Disclaimer")
+            Text(text = stringResource(R.string.disclaimer_title))
         },
         text = {
             Text(
-                text = "This tool is for informational purposes only. It does not replace official avalanche bulletins or professional danger assessments. You are solely responsible for your safety; entering the backcountry involves significant risk."
+                text = stringResource(R.string.disclaimer_body)
             )
         },
         confirmButton = {
@@ -26,7 +27,7 @@ fun DisclaimerDialog(
                 onClick = onConfirm,
                 modifier = Modifier.testTag("DisclaimerConfirmButton")
             ) {
-                Text("I Understand")
+                Text(stringResource(R.string.disclaimer_confirm))
             }
         },
         modifier = Modifier.testTag("DisclaimerDialog")

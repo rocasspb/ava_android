@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -203,7 +204,7 @@ fun MainScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.MyLocation,
-                            contentDescription = "My Location",
+                            contentDescription = stringResource(R.string.my_location),
                             modifier = Modifier.size(24.dp)
                         )
                     }
@@ -243,7 +244,7 @@ fun MainScreen(
                 ) {
                     Icon(
                         painter = painterResource(id = R.drawable.ic_layers),
-                        contentDescription = "Switch Map Style",
+                        contentDescription = stringResource(R.string.switch_map_style),
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -257,7 +258,7 @@ fun MainScreen(
                 ) {
                     Icon(
                         painter = painterResource(id = R.drawable.ic_gpx),
-                        contentDescription = "Import GPX",
+                        contentDescription = stringResource(R.string.import_gpx),
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -276,7 +277,7 @@ fun MainScreen(
                     }
                     Icon(
                         painter = painterResource(id = iconRes),
-                        contentDescription = "Select Mode",
+                        contentDescription = stringResource(R.string.select_mode),
                         modifier = Modifier.size(24.dp)
                     )
                 }

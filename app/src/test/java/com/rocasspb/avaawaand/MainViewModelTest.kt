@@ -6,6 +6,7 @@ import com.rocasspb.avaawaand.data.GpxRepository
 import com.rocasspb.avaawaand.data.GpxTrack
 import com.rocasspb.avaawaand.fakes.FakeGpxRepository
 import com.rocasspb.avaawaand.logic.VisualizationMode
+import com.rocasspb.avaawaand.data.AvalancheActivity
 import com.rocasspb.avaawaand.data.AvalancheData
 import com.rocasspb.avaawaand.data.AvalancheResponse
 import com.rocasspb.avaawaand.data.Geometry
@@ -153,7 +154,10 @@ class MainViewModelTest {
 
 class FakeMainRepository : MainRepository {
     private var persistedRegions: RegionResponse? = null
-    private var persistedAvalanche: AvalancheResponse? = null
+    private val persistedAvalanche = mutableMapOf<String, AvalancheResponse>()
+
+    /** Every language the ViewModel asked bulletins for, in order. */
+    val requestedLanguages = mutableListOf<String>()
 
     override suspend fun getRegions(): RegionResponse {
         return RegionResponse("FeatureCollection", listOf(
@@ -162,13 +166,15 @@ class FakeMainRepository : MainRepository {
         ))
     }
 
-    override suspend fun getAvalancheData(): AvalancheResponse {
+    override suspend fun getAvalancheData(language: String): AvalancheResponse {
+        requestedLanguages.add(language)
         return AvalancheResponse(listOf(
             AvalancheData(
                 bulletinID = "bulletin-id",
                 publicationTime = "2024-01-01T00:00:00Z",
                 validTime = ValidTime("2024-01-01T00:00:00Z", "2024-01-02T00:00:00Z"),
-                avalancheActivity = null,
+                // Text depends on the language, the (absent) codes do not
+                avalancheActivity = AvalancheActivity(highlights = null, comment = "text-$language"),
                 snowpackStructure = null,
                 dangerRatings = null,
                 avalancheProblems = null,
@@ -182,14 +188,14 @@ class FakeMainRepository : MainRepository {
 
     override fun getPersistedRegions(): RegionResponse? = persistedRegions
 
-    override fun getPersistedAvalancheData(): AvalancheResponse? = persistedAvalanche
+    override fun getPersistedAvalancheData(language: String): AvalancheResponse? = persistedAvalanche[language]
 
     override fun persistRegions(regions: RegionResponse) {
         persistedRegions = regions
     }
 
-    override fun persistAvalancheData(avalanche: AvalancheResponse) {
-        persistedAvalanche = avalanche
+    override fun persistAvalancheData(language: String, avalanche: AvalancheResponse) {
+        persistedAvalanche[language] = avalanche
     }
 
     override fun isFresh(avalancheData: AvalancheData): Boolean = true

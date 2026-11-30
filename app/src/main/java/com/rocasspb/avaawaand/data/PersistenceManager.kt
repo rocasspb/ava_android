@@ -8,7 +8,7 @@ import androidx.core.content.edit
 class PersistenceManager(context: Context) {
     private val json = AvalancheConfig.json
     private val regionsFile = File(context.filesDir, "regions.json")
-    private val avalancheFile = File(context.filesDir, "avalanche.json")
+    private val filesDir = context.filesDir
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
     fun isDisclaimerAccepted(): Boolean {
@@ -39,18 +39,22 @@ class PersistenceManager(context: Context) {
         }
     }
 
-    fun saveAvalancheData(response: AvalancheResponse) {
+    /** One cache file per language, so cached text is never shown in the wrong language. */
+    private fun avalancheFile(language: String) = File(filesDir, "avalanche_$language.json")
+
+    fun saveAvalancheData(language: String, response: AvalancheResponse) {
         try {
-            avalancheFile.writeText(json.encodeToString(response))
+            avalancheFile(language).writeText(json.encodeToString(response))
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
-    fun getAvalancheData(): AvalancheResponse? {
+    fun getAvalancheData(language: String): AvalancheResponse? {
         return try {
-            if (avalancheFile.exists()) {
-                json.decodeFromString<AvalancheResponse>(avalancheFile.readText())
+            val file = avalancheFile(language)
+            if (file.exists()) {
+                json.decodeFromString<AvalancheResponse>(file.readText())
             } else {
                 null
             }

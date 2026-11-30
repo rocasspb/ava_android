@@ -108,11 +108,11 @@ class PointInfoDetailedTest {
 
         val fakeRepo = object : MainRepository {
             override suspend fun getRegions(): RegionResponse = regions
-            override suspend fun getAvalancheData(): AvalancheResponse = AvalancheResponse(listOf(bulletin))
+            override suspend fun getAvalancheData(language: String): AvalancheResponse = AvalancheResponse(listOf(bulletin))
             override fun getPersistedRegions(): RegionResponse? = null
-            override fun getPersistedAvalancheData(): AvalancheResponse? = null
+            override fun getPersistedAvalancheData(language: String): AvalancheResponse? = null
             override fun persistRegions(regions: RegionResponse) {}
-            override fun persistAvalancheData(avalanche: AvalancheResponse) {}
+            override fun persistAvalancheData(language: String, avalanche: AvalancheResponse) {}
             override fun isFresh(avalancheData: AvalancheData): Boolean = true
             override fun isDisclaimerAccepted(): Boolean = true
             override fun setDisclaimerAccepted(accepted: Boolean) {}

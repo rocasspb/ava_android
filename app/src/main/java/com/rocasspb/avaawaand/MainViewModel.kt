@@ -25,6 +25,7 @@ import com.rocasspb.avaawaand.logic.RuleProperties
 import com.rocasspb.avaawaand.logic.TerrainRgbElevationProvider
 import com.rocasspb.avaawaand.logic.TerrainUtils
 import com.rocasspb.avaawaand.logic.VisualizationMode
+import com.rocasspb.avaawaand.utils.AppLanguage
 import com.rocasspb.avaawaand.utils.AvalancheConfig
 import com.rocasspb.avaawaand.utils.GeometryUtils
 import kotlinx.coroutines.CoroutineDispatcher
@@ -45,8 +46,12 @@ class MainViewModel(
     private val gpxRepository: GpxRepository,
     private val elevationProvider: TerrainRgbElevationProvider = TerrainRgbElevationProvider(),
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
+    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default,
+    initialLanguage: String = AppLanguage.DEFAULT
 ) : ViewModel() {
+    /** Language of the bulletin text currently requested. Survives activity recreation with the ViewModel. */
+    private var language: String = initialLanguage
+
     private val gpxParser = GpxParser()
 
     private val _mapStyleUrl = MutableStateFlow(Style.OUTDOORS)
@@ -151,10 +156,21 @@ class MainViewModel(
         }
     }
 
+    /**
+     * Called when the UI language may have changed (the activity is recreated on a language change but
+     * this ViewModel survives). Re-fetches the bulletins so their text matches the UI language.
+     */
+    fun setLanguage(newLanguage: String) {
+        if (newLanguage == language) return
+        language = newLanguage
+        fetchData()
+    }
+
     fun fetchData() {
+        val requestedLanguage = language
         viewModelScope.launch {
             val persistedRegions = repository.getPersistedRegions()
-            val persistedAvalanche = repository.getPersistedAvalancheData()
+            val persistedAvalanche = repository.getPersistedAvalancheData(requestedLanguage)
             
             if (persistedRegions != null && persistedAvalanche != null) {
                 val hasFreshData = persistedAvalanche.bulletins.any { repository.isFresh(it) }
@@ -173,8 +189,10 @@ class MainViewModel(
                 repository.persistRegions(regionsResponse)
                 _regions.value = regionsResponse
 
-                val avalancheResponse = repository.getAvalancheData()
-                repository.persistAvalancheData(avalancheResponse)
+                val avalancheResponse = repository.getAvalancheData(requestedLanguage)
+                repository.persistAvalancheData(requestedLanguage, avalancheResponse)
+                // Ignore a response for a language the user has already switched away from
+                if (requestedLanguage != language) return@launch
                 _avalancheData.value = avalancheResponse.bulletins
                 Log.d("MainViewModel", "Data loaded")
                 calculateRules()
@@ -371,7 +389,11 @@ class MainViewModel(
                 val persistenceManager = PersistenceManager(application)
                 val repository = MainRepositoryImpl(persistenceManager = persistenceManager)
                 val gpxRepository = GpxRepositoryImpl(application)
-                return MainViewModel(repository, gpxRepository) as T
+                return MainViewModel(
+                    repository,
+                    gpxRepository,
+                    initialLanguage = AppLanguage.current(application)
+                ) as T
             }
         }
     }
