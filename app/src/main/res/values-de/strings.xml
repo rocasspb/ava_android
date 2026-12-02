@@ -9,6 +9,14 @@
     <string name="select_mode">Modus wählen</string>
     <string name="close">Schließen</string>
     <string name="my_location">Mein Standort</string>
+    <string name="search_places">Orte suchen</string>
+    <string name="search_hint">Orte nach Namen suchen</string>
+    <string name="search_clear">Suche löschen</string>
+    <string name="search_back">Zurück</string>
+    <string name="search_loading">Suche läuft…</string>
+    <string name="search_empty">Keine Orte gefunden</string>
+    <string name="search_error">Suche fehlgeschlagen. Bitte erneut versuchen.</string>
+    <string name="search_type_more">Mindestens 2 Buchstaben eingeben</string>
     <string name="switch_map_style">Kartenstil wechseln</string>
     <string name="import_gpx">GPX importieren</string>
     <string name="delete_route">Route löschen</string>

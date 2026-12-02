@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MyLocation
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,6 +24,9 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.mapbox.geojson.Point
+import com.rocasspb.avaawaand.data.targetZoom
 import com.mapbox.maps.CameraOptions
 import com.mapbox.maps.MapboxMap
 import com.mapbox.maps.extension.compose.MapEffect
@@ -115,6 +119,7 @@ fun MainScreen(
     val initialCameraPosition by viewModel.initialCameraPosition.collectAsStateWithLifecycle()
     val showDisclaimer by viewModel.showDisclaimer.collectAsStateWithLifecycle()
     var showModePanel by remember { mutableStateOf(false) }
+    var showSearch by remember { mutableStateOf(false) }
     var isOverlayLoading by remember { mutableStateOf(false) }
 
     val mapViewportState = rememberMapViewportState {
@@ -184,6 +189,20 @@ fun MainScreen(
             horizontalAlignment = Alignment.End
         ) {
             if (!showModePanel) {
+                FloatingActionButton(
+                    onClick = { showSearch = true },
+                    containerColor = Color.White,
+                    contentColor = Color(0xFF5F6368),
+                    modifier = Modifier.padding(bottom = 12.dp).testTag("SearchButton"),
+                    shape = CircleShape
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Search,
+                        contentDescription = stringResource(R.string.search_places),
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
+
                 if (locationPermissionGranted) {
                     FloatingActionButton(
                         onClick = {
@@ -291,6 +310,28 @@ fun MainScreen(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(16.dp)
+            )
+        }
+
+        if (showSearch) {
+            val searchViewModel: SearchViewModel = viewModel(factory = SearchViewModel.Factory)
+            LaunchedEffect(Unit) {
+                mapViewportState.cameraState?.center?.let { searchViewModel.setProximity(it.latitude(), it.longitude()) }
+            }
+            SearchScreen(
+                viewModel = searchViewModel,
+                onBack = { showSearch = false },
+                onPlaceSelected = { place ->
+                    showSearch = false
+                    coroutineScope.launch {
+                        mapViewportState.easeTo(
+                            CameraOptions.Builder()
+                                .center(Point.fromLngLat(place.lon, place.lat))
+                                .zoom(place.targetZoom())
+                                .build()
+                        )
+                    }
+                }
             )
         }
 
