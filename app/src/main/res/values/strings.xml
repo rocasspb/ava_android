@@ -11,6 +11,14 @@
     <string name="select_mode">Select Mode</string>
     <string name="close">Close</string>
     <string name="my_location">My Location</string>
+    <string name="search_places">Search places</string>
+    <string name="search_hint">Search places by name</string>
+    <string name="search_clear">Clear search</string>
+    <string name="search_back">Back</string>
+    <string name="search_loading">Searching…</string>
+    <string name="search_empty">No places found</string>
+    <string name="search_error">Search failed. Please try again.</string>
+    <string name="search_type_more">Type at least 2 letters</string>
     <string name="switch_map_style">Switch Map Style</string>
     <string name="import_gpx">Import GPX</string>
     <string name="delete_route">Delete Route</string>
